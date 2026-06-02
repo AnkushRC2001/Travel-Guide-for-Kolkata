@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kolkata Route Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="bauhaus-bg" aria-hidden="true">
+    <span class="shape circle red"></span>
+    <span class="shape square blue"></span>
+    <span class="shape triangle yellow"></span>
+  </div>
+
+  <header class="header">
+    <div class="header-grid">
+      <div class="brand">
+        <div class="brand-shapes" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </div>
+        <div>
+          <p class="eyebrow">Kolkata · Bus + Metro</p>
+          <h1>Route Guide</h1>
+        </div>
+      </div>
+      <p class="tagline">Point A → Point B · Fastest or Cheapest</p>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <section class="panel search-panel">
+        <h2 class="panel-title">Plan journey</h2>
+        <form id="search-form" class="search-form">
+          <label class="field field-a">
+            <span class="label">A — From</span>
+            <input type="text" id="from-input" placeholder="Esplanade" autocomplete="off" required />
+            <ul id="from-suggestions" class="suggestions hidden"></ul>
+          </label>
+          <div class="connector" aria-hidden="true"></div>
+          <label class="field field-b">
+            <span class="label">B — To</span>
+            <input type="text" id="to-input" placeholder="Salt Lake Sector V" autocomplete="off" required />
+            <ul id="to-suggestions" class="suggestions hidden"></ul>
+          </label>
+          <button type="submit" id="search-btn" class="btn-primary">
+            <span>Find routes</span>
+          </button>
+        </form>
+        <p id="status" class="status">Loading network…</p>
+      </section>
+
+      <section class="panel results-panel hidden" id="results-panel">
+        <div class="tabs">
+          <button class="tab active" data-tab="fastest">
+            <span class="tab-icon time"></span>
+            Fastest
+          </button>
+          <button class="tab" data-tab="cheapest">
+            <span class="tab-icon cost"></span>
+            Cheapest
+          </button>
+        </div>
+        <div id="route-card" class="route-card"></div>
+        <ol id="legs-list" class="legs-list"></ol>
+      </section>
+    </aside>
+
+    <section class="map-panel">
+      <div id="map"></div>
+      <div class="map-legend">
+        <span><i class="dot start"></i> Start</span>
+        <span><i class="dot end"></i> End</span>
+        <span><i class="dot path"></i> Route</span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Geocoded stops · Multimodal routing</span>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

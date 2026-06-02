@@ -1,0 +1,21 @@
+1. load routes_csv
+2. for each route:
+     stops = [Start] + split(Via) + [End]
+     for i in range(len(stops)-1):
+         append edge (stops[i], stops[i+1], route_no)
+
+3. dedupe/normalize stops -> assign stop_ids
+
+4. geocode each stop -> lat/lon (cache results)
+
+5. compute distance_km for each edge (haversine or osmnx)
+6. time_min = (distance_km / speed_kmph) * 60 + boarding_dwell_if_boarding
+7. cost_inr = fare_model(distance_km)
+
+8. build NetworkX DiGraph with edges and attributes
+
+9. add walking edges between stops within walk_radius
+
+10. query: given origin_name, dest_name and objective ('time' or 'cost')
+      path = nx.shortest_path(G, source=origin, target=dest, weight=objective)
+      return path + aggregated time & cost
